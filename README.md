@@ -28,7 +28,6 @@ pkg update && pkg upgrade
 pkg install git python
 git clone https://github.com/v4zrashd/RASHD-TermuxStylePro.git
 cd RASHD-TermuxStylePro
-bash setup.sh
 python rashd-v1.py
 ```
 
