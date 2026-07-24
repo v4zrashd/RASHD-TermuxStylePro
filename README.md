@@ -43,6 +43,17 @@ Run the tool and choose from the menu:
 5. **More Tools** – Other repositories
 6. **About** – Tool info
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/Screenshot_20260724-044053.png" width="45%">
+  <img src="screenshots/Screenshot_20260724-044153.png" width="45%">
+</p>
+<p align="center">
+  <img src="screenshots/Screenshot_20260724-044438.png" width="45%">
+  <img src="screenshots/Screenshot_20260724-115119.png" width="45%">
+</p>
+
 ## Contact
 
 - Telegram: [t.me/v4zrashd](https://t.me/v4zrashd)
