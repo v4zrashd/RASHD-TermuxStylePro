@@ -183,7 +183,6 @@ about_tool = f"""\033[0m
     [*] 21 Text Colors
     [*] 3D Animations
     [*] Hacker Theme
-    [*] Secure Terminal Banner
 
 {white}Owner:
     {cyan}Name    :{white} RASHD
@@ -204,7 +203,6 @@ menux = f"""\033[0m{cyan}╔{'═'*50}╗
 {cyan}[{white}4{cyan}]{white} Restore Default
 {cyan}[{white}5{cyan}]{white} More Tools
 {cyan}[{white}6{cyan}]{white} About
-{cyan}[{white}7{cyan}]{white} Secure Terminal Banner
 {cyan}[{white}E{cyan}]{white} Exit
 
 {reed}inputx>{white} """
@@ -245,23 +243,6 @@ def set_new_bnr():
     sleep(1)
     print(f"\n{cyan}[{white}+{cyan}] New Banner has been successfully set! Exit and reopen termux.")
     exited()
-
-def set_secure_terminal():
-    typewriter_effect(">> Secure Terminal Banner", cyan)
-    sleep(0.3)
-    os.system('clear')
-    print()
-    op_name = input(f"{reset}{cyan}[{white}+{cyan}] Enter Operator Name (Enter for RASHD): {white}").strip()
-    if op_name == '':
-        op_name = 'RASHD'
-    op_name = op_name.replace("'", "")
-    os.system("cp core/secure-terminal.sh $HOME/.rashd-secure-terminal.sh > /dev/null 2>&1")
-    filex = "bashrc_file"
-    with open(filex, 'a') as file:
-        file.write(f"\nexport SECURE_TERM_NAME='{op_name}'\n")
-        file.write("bash ~/.rashd-secure-terminal.sh\n")
-    file.close()
-    set_new_bnr()
 
 def restore_dflt():
     os.system("clear")
@@ -835,8 +816,6 @@ while True:
         for line in about_tool.split('\n'):
             typewriter_effect(line, cyan)
         input(f"\n{blue}Press ENTER To Back")
-    elif maix in ("07","7"):
-        set_secure_terminal()
     elif maix.lower() == "e":
         glitch_fade(">> Exiting RASHD V1...", reed)
         sleep(0.3)
