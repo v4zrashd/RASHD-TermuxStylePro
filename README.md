@@ -19,7 +19,6 @@ RASHD V1 is a Python3 tool for customizing Termux with unique banners, PS1 promp
 - **30 PS1 Prompt Styles**
 - **21 Input Text Colors**
 - **3D Animations & Hacker Theme**
-- **Secure Terminal Banner** – Matrix rain, hacker boot animation and live system info on every Termux launch
 - **Auto-Suggestions & Syntax Highlighting** (Zsh)
 
 ## Installation
@@ -43,7 +42,6 @@ Run the tool and choose from the menu:
 4. **Restore Default** – Reset Termux to original look
 5. **More Tools** – Other repositories
 6. **About** – Tool info
-7. **Secure Terminal Banner** – Matrix rain + hacker boot animation + live system info box
 
 ## Screenshots
 
