@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# Tool  : RASHD V1
-# Owner : RASHD
-# Telegram : https://t.me/v4zrashd
+# Tool  : ZERO™ RASHEED
+# Owner : RASHEED
+# Telegram : https://t.me/ZeroTeam12
 # GitHub : https://github.com/v4zrashd/
 
 import os
@@ -21,6 +21,8 @@ yellow = "\033[1;33m"
 purple = "\033[1;35m"
 
 os.system('clear')
+# Run from the tool directory so all relative core/ paths work from anywhere
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 def matrix_rain():
     chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン"
@@ -66,9 +68,9 @@ def spinner_3d():
 
 def hacker_animation():
     spinner_3d()
-    hack_glitch("RASHD V1", cyan)
+    hack_glitch("ZERO™ RASHEED", cyan)
     frames = [
-        f"{cyan}[>] Initializing RASHD V1{reset}",
+        f"{cyan}[>] Initializing ZERO™ RASHEED{reset}",
         f"{cyan}[>>] Loading security modules...{reset}",
         f"{cyan}[>>>] Establishing encrypted connection...{reset}",
         f"{cyan}[>>>>] Initializing 3D engine...{reset}",
@@ -125,53 +127,69 @@ for i in range(101):
 os.system(f"cat core/main.logo 2>/dev/null")
 sleep(0.5)
 
-hack_glitch("* RASHD V1 LOADED *", gren)
+hack_glitch("* ZERO™ RASHEED LOADED *", gren)
 
 print(f"\n{cyan}╔{'═'*50}╗")
-print(f"{cyan}║{white}         Welcome to RASHD V1 - Termux Customizer         {cyan}║")
-print(f"{cyan}║{purple}       Telegram: {white}t.me/v4zrashd{cyan}               ║")
+print(f"{cyan}║{white}         Welcome to ZERO™ RASHEED - Termux Customizer         {cyan}║")
+print(f"{cyan}║{purple}       Telegram: {white}t.me/ZeroTeam12{cyan}               ║")
 print(f"{cyan}║{purple}       GitHub: {white}github.com/v4zrashd{cyan}              ║")
 print(f"{cyan}╚{'═'*50}╝{reset}")
 sleep(1)
 
-print(f"\n{cyan}[{white}+{cyan}] Setting up Zsh Shell + Auto-Suggestions...")
-os.system("pkg install zsh zsh-autosuggestions zsh-syntax-highlighting -y > /dev/null 2>&1")
-os.system("sh -c \"$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)\" --unattended > /dev/null 2>&1")
-os.system("git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k > /dev/null 2>&1")
-os.system("git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting > /dev/null 2>&1")
-os.system("sed -i 's/ZSH_THEME=\"robbyrussell\"/ZSH_THEME=\"powerlevel10k\\/powerlevel10k\"/' $HOME/.zshrc > /dev/null 2>&1")
-with open(os.path.expanduser("~/.zshrc"), 'a') as f:
-    f.write("\n# Enable tab completion\n")
-    f.write("autoload -Uz compinit && compinit\n")
-    f.write("zstyle ':completion:*' menu select\n")
-    f.write("zstyle ':completion:*' verbose yes\n")
-    f.write("zstyle ':completion:*' group-name ''\n")
-    f.write("zstyle ':completion:*' format '%B%F{blue}%d%f%b'\n")
-    f.write("zstyle ':completion:*' list-colors \"${(s.:.)LS_COLORS}\"\n")
-    f.write("zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'\n")
-    f.write("setopt auto_menu\n")
-    f.write("setopt complete_in_word\n")
-    f.write("setopt always_to_end\n")
-    f.write("setopt correct\n")
-    f.write("\n# Enable auto-suggestions\n")
-    f.write("source /data/data/com.termux/files/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null\n")
-    f.write("ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'\n")
-    f.write("ZSH_AUTOSUGGEST_STRATEGY=(match_prev_cmd completion history)\n")
-    f.write("bindkey '^ ' autosuggest-accept\n")
-    f.write("bindkey '^]' autosuggest-execute\n")
-    f.write("\n# Enable syntax highlighting\n")
-    f.write("source /data/data/com.termux/files/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/dev/null\n")
-os.system("chsh -s zsh > /dev/null 2>&1")
-print(f"{cyan}[{white}+{cyan}] Zsh Shell + Auto-Suggestions + Syntax Highlighting ready! Restart Termux to apply.")
-sleep(1)
+# One-time Zsh setup — runs ONLY on first launch, never every time
+setup_done = os.path.expanduser("~/.rashd-v1-setup.done")
+if not os.path.exists(setup_done):
+    print(f"\n{cyan}[{white}+{cyan}] First launch: preparing Zsh Shell + Auto-Suggestions...")
+    os.system("command -v zsh >/dev/null 2>&1 || pkg install zsh zsh-autosuggestions zsh-syntax-highlighting -y > /dev/null 2>&1")
+    os.system("[ -d $HOME/.oh-my-zsh ] || sh -c \"$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)\" --unattended > /dev/null 2>&1")
+    os.system("[ -d ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k ] || git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k > /dev/null 2>&1")
+    os.system("[ -d ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting ] || git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting > /dev/null 2>&1")
+    zshrc = os.path.expanduser("~/.zshrc")
+    try:
+        cur = open(zshrc).read()
+    except Exception:
+        cur = ""
+    if "# Enable auto-suggestions" not in cur:
+        with open(zshrc, 'a') as f:
+            f.write("\n# ZERO™ RASHEED helper config\n")
+            f.write("# Enable tab completion\n")
+            f.write("autoload -Uz compinit && compinit\n")
+            f.write("zstyle ':completion:*' menu select\n")
+            f.write("zstyle ':completion:*' verbose yes\n")
+            f.write("zstyle ':completion:*' group-name ''\n")
+            f.write("zstyle ':completion:*' format '%B%F{blue}%d%f%b'\n")
+            f.write("zstyle ':completion:*' list-colors \"${(s.:.)LS_COLORS}\"\n")
+            f.write("zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'\n")
+            f.write("setopt auto_menu\n")
+            f.write("setopt complete_in_word\n")
+            f.write("setopt always_to_end\n")
+            f.write("setopt correct\n")
+            f.write("\n# Enable auto-suggestions\n")
+            f.write("source /data/data/com.termux/files/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null\n")
+            f.write("ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'\n")
+            f.write("ZSH_AUTOSUGGEST_STRATEGY=(match_prev_cmd completion history)\n")
+            f.write("bindkey '^ ' autosuggest-accept\n")
+            f.write("bindkey '^]' autosuggest-execute\n")
+            f.write("\n# Enable syntax highlighting\n")
+            f.write("source /data/data/com.termux/files/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/dev/null\n")
+    os.system("grep -qx zsh $HOME/.termux/shell 2>/dev/null || echo zsh > $HOME/.termux/shell 2>/dev/null")
+    os.system("touch " + setup_done)
+    print(f"{cyan}[{white}+{cyan}] Zsh Shell + Auto-Suggestions + Syntax Highlighting ready! Restart Termux to apply.")
+    sleep(1)
+
+# Auto-install required tools (only what's missing)
+for _tool in ["cowsay", "figlet"]:
+    os.system(f"command -v {_tool} >/dev/null 2>&1 || pkg install {_tool} -y > /dev/null 2>&1")
+os.system("command -v lolcat >/dev/null 2>&1 || pip install lolcat > /dev/null 2>&1")
+os.system("command -v python >/dev/null 2>&1 || pkg install python -y > /dev/null 2>&1")
 
 about_tool = f"""\033[0m
 {cyan}╔{'═'*50}╗
-{cyan}║{white}              RASHD V1 - Termux Customizer              {cyan}║
+{cyan}║{white}              ZERO™ RASHEED - Termux Customizer              {cyan}║
 {cyan}╚{'═'*50}╝
 
 {white}About:
-    {gren}RASHD V1 is a powerful banner customization tool for Termux.
+    {gren}ZERO™ RASHEED is a powerful banner customization tool for Termux.
     Create personalized banners, custom prompts, and unique terminal
     experiences with hacker-style aesthetics.
 
@@ -183,19 +201,20 @@ about_tool = f"""\033[0m
     [*] 21 Text Colors
     [*] 3D Animations
     [*] Hacker Theme
+    [*] Secure Terminal Banner
 
 {white}Owner:
-    {cyan}Name    :{white} RASHD
-    {cyan}Telegram:{white} https://t.me/v4zrashd
+    {cyan}Name    :{white} RASHEED
+    {cyan}Telegram:{white} https://t.me/ZeroTeam12
     {cyan}GitHub  :{white} https://github.com/v4zrashd/
 
 {cyan}╔{'═'*50}╗
-{cyan}║{gren}  Unleash your terminal with RASHD V1!                   {cyan}║
+{cyan}║{gren}  Unleash your terminal with ZERO™ RASHEED!                   {cyan}║
 {cyan}╚{'═'*50}╝
 """
 
 menux = f"""\033[0m{cyan}╔{'═'*50}╗
-{cyan}║{white}                     RASHD V1                          {cyan}║
+{cyan}║{white}                     ZERO™ RASHEED                          {cyan}║
 {cyan}╚{'═'*50}╝
 {cyan}[{white}1{cyan}]{white} Set Banner Only
 {cyan}[{white}2{cyan}]{white} Set Name Only
@@ -203,6 +222,7 @@ menux = f"""\033[0m{cyan}╔{'═'*50}╗
 {cyan}[{white}4{cyan}]{white} Restore Default
 {cyan}[{white}5{cyan}]{white} More Tools
 {cyan}[{white}6{cyan}]{white} About
+{cyan}[{white}7{cyan}]{white} Secure Terminal Banner
 {cyan}[{white}E{cyan}]{white} Exit
 
 {reed}inputx>{white} """
@@ -221,9 +241,9 @@ fon_type = f"""\033[0m{cyan}╔{'═'*50}╗
 
 def exited():
     print(f"\n{reset}{cyan}╔{'═'*50}╗")
-    print(f"{cyan}║{gren}  Thank you for using RASHD V1! Stay Hacky!      {cyan}║")
+    print(f"{cyan}║{gren}  Thank you for using ZERO™ RASHEED! Stay Hacky!      {cyan}║")
     print(f"{cyan}╚{'═'*50}╝")
-    print(f"{cyan}    Telegram: {white}t.me/v4zrashd")
+    print(f"{cyan}    Telegram: {white}t.me/ZeroTeam12")
     print(f"{cyan}    GitHub  : {white}github.com/v4zrashd{reset}\n")
     exit()
 
@@ -235,20 +255,47 @@ signal.signal(signal.SIGINT, safe_exit)
 
 def set_new_bnr():
     print(f"\n{reset}{cyan}[{white}+{cyan}] Applying new banner in your termux.")
-    os.system("chsh -s bash")
-    os.system("mkdir /$HOME/.backupx > /dev/null 2>&1 &")
-    os.system("mv /data/data/com.termux/files/usr/etc/motd /$HOME/.backupx > /dev/null 2>&1 &")
-    os.system("rm /$HOME/.bashrc > /dev/null 2>&1 &")
-    os.system("mv bashrc_file /$HOME/.bashrc > /dev/null 2>&1 &")
+    # Do NOT force bash shell — keep the user's current shell (zsh-safe)
+    os.system("mkdir -p $HOME/.backupx > /dev/null 2>&1")
+    os.system("cp -n /data/data/com.termux/files/usr/etc/motd $HOME/.backupx/motd > /dev/null 2>&1")
+    os.system("cp bashrc_file $HOME/.bashrc > /dev/null 2>&1")
     sleep(1)
     print(f"\n{cyan}[{white}+{cyan}] New Banner has been successfully set! Exit and reopen termux.")
     exited()
 
+def set_secure_terminal():
+    typewriter_effect(">> Secure Terminal Banner", cyan)
+    sleep(0.3)
+    os.system('clear')
+    print()
+    op_name = input(f"{reset}{cyan}[{white}+{cyan}] Enter Operator Name (Enter for RASHEED): {white}").strip()
+    if op_name == '':
+        op_name = 'RASHEED'
+    op_name = op_name.replace("'", "")
+    os.system("cp core/secure-terminal.sh $HOME/.rashd-secure-terminal.sh > /dev/null 2>&1")
+    filex = "bashrc_file"
+    with open(filex, 'a') as file:
+        file.write(f"\nexport SECURE_TERM_NAME='{op_name}'\n")
+        file.write("bash ~/.rashd-secure-terminal.sh\n")
+    file.close()
+    # Also hook into ~/.zshrc so zsh users see the animation without switching shell
+    zshrc = os.path.expanduser("~/.zshrc")
+    try:
+        cur = open(zshrc).read()
+    except Exception:
+        cur = ""
+    if ".rashd-secure-terminal.sh" not in cur:
+        with open(zshrc, 'a') as f:
+            f.write(f"\nexport SECURE_TERM_NAME='{op_name}'\n")
+            f.write("bash ~/.rashd-secure-terminal.sh\n")
+    set_new_bnr()
+
 def restore_dflt():
     os.system("clear")
     print(f"\n{cyan}[{white}+{cyan}] Restoring Default look of termux.")
-    os.system("rm /$HOME/.bashrc > /dev/null 2>&1 &")
-    os.system("mv /$HOME/.backupx/motd /data/data/com.termux/files/usr/etc > /dev/null 2>&1 &")
+    os.system("rm -f $HOME/.bashrc $HOME/.rashd-secure-terminal.sh > /dev/null 2>&1")
+    os.system("sed -i '/SECURE_TERM_NAME/d; /rashd-secure-terminal/d' $HOME/.zshrc > /dev/null 2>&1")
+    os.system("cp $HOME/.backupx/motd /data/data/com.termux/files/usr/etc/motd > /dev/null 2>&1")
     sleep(1)
     print(f"\n{cyan}[{white}+{cyan}] Default Banner restored successfully.")
     exited()
@@ -731,12 +778,15 @@ def fontsx():
 
 
 
-os.system("rm bashrc_file > /dev/null 2>&1 &")
-os.system("cp core/bashrc bashrc_file > /dev/null 2>&1 &")
+os.system("rm -f bashrc_file > /dev/null 2>&1")
+os.system("cp core/bashrc bashrc_file > /dev/null 2>&1")
 
 while True:
     os.system('clear')
-    maix = input(menux)
+    try:
+        maix = input(menux)
+    except (EOFError, KeyboardInterrupt):
+        exited()
     if maix == "":
         pass
     elif maix in ("01","1"):
@@ -806,17 +856,19 @@ while True:
         sleep(0.3)
         print(f"\n{cyan}[{white}+{cyan}] Opening tool list..\n")
         sleep(1)
-        os.system("xdg-open https://github.com/v4zrashd?tab=repositories > /dev/null 2>&1 &")
+        os.system("termux-open-url 'https://github.com/v4zrashd?tab=repositories' > /dev/null 2>&1 &")
         input(f"{blue}Press ENTER To Back")
     elif maix in ("06","6"):
-        glitch_fade(">> About RASHD V1", purple)
+        glitch_fade(">> About ZERO™ RASHEED", purple)
         sleep(0.3)
         os.system('clear')
         print()
         for line in about_tool.split('\n'):
             typewriter_effect(line, cyan)
         input(f"\n{blue}Press ENTER To Back")
+    elif maix in ("07","7"):
+        set_secure_terminal()
     elif maix.lower() == "e":
-        glitch_fade(">> Exiting RASHD V1...", reed)
+        glitch_fade(">> Exiting ZERO™ RASHEED...", reed)
         sleep(0.3)
         exited()

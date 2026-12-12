@@ -1,4 +1,6 @@
-# !/bin/bash
+#!/bin/bash
+# ZERO™ RASHEED — installer
+cd "$(dirname "$0")" || exit 1
 
 clear
 cat core/banner.bnr
@@ -40,13 +42,11 @@ echo
 apt-get install bash-completion -y
 echo
 echo -e "\033[0m\033[38;5;46m[\033[1;37m+\033[0m\033[38;5;46m] Setting up Environment..."
-rm /data/data/com.termux/files/usr/share/figlet/*.flf > /dev/null 2>&1 &
-rm /data/data/com.termux/files/usr/share/cowsay/cows/*.cow > /dev/null 2>&1 &
-cp core/fonts/* /data/data/com.termux/files/usr/share/figlet/ > /dev/null 2>&1 &
-cp core/banners/* /data/data/com.termux/files/usr/share/cowsay/cows/ > /dev/null 2>&1 &
+cp core/fonts/* /data/data/com.termux/files/usr/share/figlet/ > /dev/null 2>&1
+cp core/banners/* /data/data/com.termux/files/usr/share/cowsay/cows/ > /dev/null 2>&1
 sleep 2
 echo
-echo -e "\033[0m\033[38;5;46m[\033[1;37m+\033[0m\033[38;5;46m] RASHD V1 tool is installed successfully in your termux."
+echo -e "\033[0m\033[38;5;46m[\033[1;37m+\033[0m\033[38;5;46m] ZERO™ RASHEED tool is installed successfully in your termux."
 echo -e "\033[0m\033[38;5;46m[\033[1;37m+\033[0m\033[38;5;46m] Now you can run the tool by \033[1;37mpython rashd-v1.py"
 echo
 
